@@ -1,0 +1,15 @@
+#include <DHT.h>
+#include <LiquidCrystal.h>
+DHT dht(2, DHT11);
+LiquidCrystal lcd(12,11,5,4,3,2);
+void setup(){
+  dht.begin();
+  lcd.begin(16,2);
+}
+void loop(){
+  float t=dht.readTemperature();
+  float h=dht.readHumidity();
+  lcd.setCursor(0,0); lcd.print("Temp: "); lcd.print(t);
+  lcd.setCursor(0,1); lcd.print("Hum: "); lcd.print(h);
+  delay(2000);
+}
